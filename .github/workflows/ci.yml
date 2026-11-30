@@ -24,13 +24,5 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run typecheck
-      - run: pnpm run typecheck:ci
-      - run: pnpm test
-      - run: pnpm run test:coverage
-      - run: pnpm run lint
-      - run: pnpm run check:readmes
-      - run: pnpm run build
-      - run: pnpm run verify:self-contained
-      - run: pnpm run verify:artifacts
+      - run: pnpm run check
       - run: pnpm pack
