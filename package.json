@@ -152,6 +152,7 @@
     "zod": "4.6.6"
   },
   "scripts": {
+    "check": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run check:readmes && pnpm run verify:self-contained",
     "build": "node scripts/prepare.mjs",
     "prepare": "node scripts/prepare.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
