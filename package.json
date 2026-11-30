@@ -152,6 +152,7 @@
     "zod": "4.6.6"
   },
   "scripts": {
+    "coverage": "vitest run --coverage",
     "check": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run check:readmes && pnpm run verify:self-contained",
     "build": "node scripts/prepare.mjs",
     "prepare": "node scripts/prepare.mjs",
