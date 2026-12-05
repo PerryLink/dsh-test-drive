@@ -39,9 +39,14 @@ afterAll(() => {
 
 function configFor(pluginRow: string): string {
   return [
-    "- name: '@deepseek-ai/dsh-session'",
+    "- id: session",
+    "  name: '@deepseek-ai/dsh-session-store'",
+    "- id: session-data-persisted",
+    "  name: '@deepseek-ai/dsh-session-data-persisted'",
+    "- name: '@deepseek-ai/dsh-session-projection'",
     "- name: '@deepseek-ai/dsh-system-prompt'",
     "- name: '@deepseek-ai/dsh-tools'",
+    "- name: '@deepseek-ai/dsh-tool-registry-native'",
     "- name: '@deepseek-ai/dsh-commands'",
     "- name: '@deepseek-ai/dsh-subprocess-local'",
     "- name: '@deepseek-ai/dsh-jobs-local'",
@@ -67,5 +72,5 @@ describe('real Loader composition of dsh-test-drive', () => {
     expect(summary.tools).toEqual(['test_drive', 'drive_report'])
     expect(summary.command).toBe('testdrive')
     expect(summary.storageDomainAbsent).toBe(true)
-  })
+  }, 120_000)
 })

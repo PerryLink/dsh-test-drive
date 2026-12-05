@@ -11,6 +11,8 @@
 import { Context } from '@deepseek-ai/cordis'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
+import { buildSessionHeader, checkSessionLog, SessionId } from '@deepseek-ai/dsh-session'
+import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -22,6 +24,32 @@ if (configArgument === undefined) {
 }
 const configPath = resolve(configArgument)
 const configRequire = createRequire(resolve(import.meta.dirname, '../package.json'))
+
+/**
+ * Create a store-owned session from array-backed data, preserving the removed
+ * `ctx.sessions.create` contract (synchronous return, `session/created`
+ * announced). The effect releases the store entry and the data on unload.
+ * @param {import('@deepseek-ai/cordis').Context} ctx - context owning the store.
+ * @param {import('@deepseek-ai/dsh-session').SessionId} id - explicit session id.
+ */
+function createSession(ctx, id) {
+  const data = new ArraySessionData(checkSessionLog(id, buildSessionHeader(id), undefined, undefined, 'snapshot'))
+  const session = ctx.sessions.prepare(data, { mode: 'create' })
+  ctx.effect(function* () {
+    const detach = ctx.sessions.enter(session)
+    try {
+      ctx.sessions.announce(session)
+    } catch (error) {
+      detach()
+      throw error
+    }
+    yield async () => {
+      await data.close()
+      detach()
+    }
+  }, 'loader-runner: createSession')
+  return session
+}
 
 const ctx = new Context()
 try {
@@ -48,7 +76,7 @@ try {
       throw new Error(`Loader composition: ${name} tool is missing`)
     }
   }
-  const session = ctx.sessions.create()
+  const session = createSession(ctx, SessionId('dsh-test-drive-loader-runner'))
   const agent = /** @type {any} */ ({
     id: session.id,
     options: { provider: 'deepseek', model: 'demo-model' },
@@ -82,7 +110,7 @@ try {
   }
 
   const summary = {
-    tools: ctx.tools.schemas().map(schema => schema.name).filter(name => name === 'test_drive' || name === 'drive_report'),
+    tools: ctx.tools.getAll().map(definition => definition.name).filter(name => name === 'test_drive' || name === 'drive_report'),
     command: descriptor.name,
     storageDomainAbsent: true,
   }

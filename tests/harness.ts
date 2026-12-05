@@ -1,7 +1,7 @@
 /**
  * Shared test harness: REAL Cordis `Context`, REAL `SessionStore`/`Session`,
  * REAL `ToolRuntime`, REAL `LocalJobRegistry`, REAL `Storage` hub + `DomainFacility`
- * from the 0.1.5-alpha.1 peers — plus a scriptable subprocess provider (a subclass
+ * from the 0.2.3-alpha.4 peers — plus a scriptable subprocess provider (a subclass
  * of the REAL `SubprocessRuntime`), a memory storage backend, a structural
  * commands registry, and a structurally complete fake agent. The CLI process
  * work is scripted data; the plugin contract, tool pipeline, job lifecycle,
@@ -16,7 +16,9 @@ import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import AgentRegistry from '@deepseek-ai/dsh-agent'
 import LocalJobRegistry from '@deepseek-ai/dsh-jobs-local'
-import SessionStore, { SessionId, type Session } from '@deepseek-ai/dsh-session'
+import { buildSessionHeader, checkSessionLog, SessionId, type Session } from '@deepseek-ai/dsh-session'
+import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
+import SessionStore from '@deepseek-ai/dsh-session-store'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import Storage from '@deepseek-ai/dsh-storage'
 import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
@@ -29,7 +31,7 @@ import {
   type SubprocessSpawnSpec,
 } from '@deepseek-ai/dsh-subprocess'
 import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
 import type { CommandDefinition, CommandDescriptor } from '@deepseek-ai/dsh-commands'
 import { MemoryStorageBackend } from './helpers/memory-backend.ts'
@@ -220,6 +222,33 @@ export interface Harness {
 export const FAKE_DSH_BIN = '/fake/dsh.js'
 
 /**
+ * Create a store-owned session from array-backed data, preserving the removed
+ * `ctx.sessions.create` contract (synchronous return, `session/created`
+ * announced). The effect releases the store entry and the data on unload.
+ * @param ctx - context owning the mounted `SessionStore`.
+ * @param id - explicit session id (the new API has no auto-id).
+ * @returns the entered and announced session.
+ */
+export function createSession(ctx: Context, id: SessionId): Session {
+  const data = new ArraySessionData(checkSessionLog(id, buildSessionHeader(id), undefined, undefined, 'snapshot'))
+  const session = ctx.sessions.prepare(data, { mode: 'create' })
+  ctx.effect(function* () {
+    const detach = ctx.sessions.enter(session)
+    try {
+      ctx.sessions.announce(session)
+    } catch (error) {
+      detach()
+      throw error
+    }
+    yield async () => {
+      await data.close()
+      detach()
+    }
+  }, 'test: createSession')
+  return session
+}
+
+/**
  * Mount real session/tools/jobs/storage services, scripted subprocess and
  * commands providers, and this plugin.
  *
@@ -232,13 +261,13 @@ export async function mountHarness(options: HarnessOptions = {}): Promise<Harnes
   // 0.2.2's AgentRegistry injects `sessionProjections`; the host composition
   // mounts session → session-projection → agent, so mirror that order here.
   await ctx.plugin(SessionProjectionRegistry)
-  const session = ctx.sessions.create(SessionId('dsh-test-drive-harness'))
+  const session = createSession(ctx, SessionId('dsh-test-drive-harness'))
   session.append('turn/start', { turn: 1 })
   ctx.provide('systemPrompt', { tools: () => () => undefined, section: () => () => undefined } as never)
   await ctx.plugin(ToolRuntime)
-  // 0.2.2's ToolRuntime delegates a raw call batch to a selected executor;
-  // without one, every `tools.execute` rejects as unavailable.
-  await ctx.plugin(NativeToolExecutor)
+  // 0.2.3's ToolRuntime resolves a raw call batch through the scope's selected
+  // root; without one, every `tools.execute` rejects as unavailable.
+  await ctx.plugin(NativeToolRegistry)
 
   if (options.jobs !== false) {
     await ctx.plugin(AgentRegistry)
