@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.30] - 2026-12-09
+
+### Fixed
+
+- **Removed the non-functional GitHub Action.** `action.yml` wrote a placeholder result file and never installed `dsh-test-drive` into the headless profile, so its render step always failed; the README also pinned a nonexistent `v0.2.4` tag. The CLI/tool path remains the supported interface.
+- **Workshop metadata matches the code:** dropped the unused `session:append` permission and declared `storage:read` / `storage:write` for the `test-drive` domain.
+- **The tool description no longer says "ISOLATED" without qualification.** It is state isolation (throwaway `DSH_HOME`), not a security sandbox; the child inherits the real `HOME`, `PATH` and network.
+
 ## [0.3.25] - 2026-11-05
 
 ### Changed

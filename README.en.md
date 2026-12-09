@@ -7,7 +7,7 @@
 
 # dsh-test-drive
 
-Current version `0.3.29`.
+Current version `0.3.30`.
 
 **Install, boot, assert, uninstall, clean up inside a throwaway profile — turn "does it even run?" into a reproducible pipeline.**
 
@@ -405,40 +405,6 @@ pnpm pack                        # the published tarball
 - Tests use the real `Context`/`Session`/`ToolRuntime`/`LocalJobRegistry`/storage stack with a scripted subprocess provider.
 - Real-CLI end-to-end (requires network + `dsh` on PATH): `DSH_TESTDRIVE_E2E=1 pnpm run test:e2e` — drives this package's own checkout through the real install-smoke loop.
 - Release: `node scripts/release.mjs <x.y.z>` (bumps, stamps CHANGELOG, re-runs the gate, commits + tags; never pushes).
-
-### GitHub Action (action.yml)
-
-The repository ships a composite [`action.yml`](action.yml) that reuses this plugin in any plugin repo: it drives a target in an isolated throwaway profile and emits the report pair CI consumes — Markdown (PR comment) and JUnit XML (test reporter / status check).
-
-```yaml
-# .github/workflows/test-drive.yml
-name: test-drive
-on: [pull_request, workflow_dispatch]
-jobs:
-  smoke:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Drive this plugin
-        id: drive
-        uses: PerryLink/dsh-test-drive@v0.2.4
-        with:
-          target: github:${{ github.repository }}#${{ github.sha }}
-      - name: Publish JUnit
-        uses: EnricoMi/publish-unit-test-result-action@v2
-        with:
-          files: ${{ steps.drive.outputs.junit }}
-      - name: Comment the report
-        run: cat "${{ steps.drive.outputs.markdown }}"
-```
-
-`action.yml` inputs: `target` (required), `headless-task` (optional smoke task), `dsh-version` (the `dsh` CLI spec). Outputs: `markdown`, `junit` (report paths), and `verdict` (`pass`/`fail`/`partial`/`unknown`). The drive itself stays keyless (install → patch check → boot smoke → uninstall → cleanup); a capability assertion is the only stage that needs `DEEPSEEK_API_KEY`, and it is `skipped`, never failed, without one.
-
-The same report pair is available programmatically: `renderDriveResult` / `renderMatrix` (Markdown) and `renderDriveJUnitXml` / `renderMatrixJUnitXml` (JUnit) are exported from the package root over a settled `DriveResult` or `MatrixRecord`.
-
-The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) and are safe to re-run: `python scripts/gen-readme-assets.py`.
-
-Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `plugin-testing`, `install-smoke`, `compatibility-matrix`, `ci`
 
 ## Family & thanks
 

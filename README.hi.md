@@ -404,40 +404,6 @@ pnpm pack                        # प्रकाशित tarball
 - असली CLI के साथ एंड-टू-एंड (नेटवर्क + PATH पर `dsh` चाहिए): `DSH_TESTDRIVE_E2E=1 pnpm run test:e2e` — इस पैकेज के अपने checkout को असली इंस्टॉल-स्मोक लूप से चलाता है।
 - रिलीज़: `node scripts/release.mjs <x.y.z>` (संस्करण बढ़ाता, CHANGELOG पर तिथि लगाता, गेट दोबारा चलाता, commit + tag करता; push नहीं)।
 
-### GitHub Action (action.yml)
-
-रेपो में एक composite [`action.yml`](action.yml) मौजूद है जिसे किसी भी प्लगइन रेपो में `uses:` से दोबारा इस्तेमाल किया जा सकता है: यह आइसोलेटेड थ्रोअवे प्रोफ़ाइल में लक्ष्य चलाता है और CI द्वारा खपत की जाने वाली रिपोर्ट-जोड़ी देता है — Markdown (PR टिप्पणी) और JUnit XML (test reporter / स्थिति जाँच)।
-
-```yaml
-# .github/workflows/test-drive.yml
-name: test-drive
-on: [pull_request, workflow_dispatch]
-jobs:
-  smoke:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Drive this plugin
-        id: drive
-        uses: PerryLink/dsh-test-drive@v0.2.4
-        with:
-          target: github:${{ github.repository }}#${{ github.sha }}
-      - name: Publish JUnit
-        uses: EnricoMi/publish-unit-test-result-action@v2
-        with:
-          files: ${{ steps.drive.outputs.junit }}
-      - name: Comment the report
-        run: cat "${{ steps.drive.outputs.markdown }}"
-```
-
-`action.yml` इनपुट: `target` (आवश्यक), `headless-task` (वैकल्पिक स्मोक टास्क) और `dsh-version` (`dsh` CLI स्पेक); आउटपुट: `markdown`, `junit` (रिपोर्ट पथ) और `verdict` (`pass`/`fail`/`partial`/`unknown`)। चालन स्वयं बिना कुंजी रहता है (install → patch जाँच → बूट स्मोक → अनइंस्टॉल → सफ़ाई); केवल capability दावे को `DEEPSEEK_API_KEY` चाहिए, और उसके बिना वह `skipped` रहता है, विफल नहीं।
-
-वही रिपोर्ट-जोड़ी प्रोग्रामेटिक रूप से भी मिलती है: `renderDriveResult` / `renderMatrix` (Markdown) और `renderDriveJUnitXml` / `renderMatrixJUnitXml` (JUnit) पैकेज रूट से निर्यात होते हैं और स्थिर `DriveResult` या `MatrixRecord` पर काम करते हैं।
-
-README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से प्रोग्रामेटिक रूप में बनती हैं और सुरक्षित रूप से दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py`।
-
-Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `plugin-testing`, `install-smoke`, `compatibility-matrix`, `ci`
-
 ## परिवार और आभार
 
 यह प्रोजेक्ट [PerryLink](https://github.com/PerryLink) के DeepSeek Harness प्लगइन परिवार का हिस्सा है (सभी Apache-2.0)। अगर यह उपयोगी लगे, तो **एक स्टार अगले व्यक्ति को इसे खोजने में मदद करता है** — इसके पीछे कुछ भी लॉक नहीं है।

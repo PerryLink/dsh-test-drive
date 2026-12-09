@@ -7,7 +7,7 @@
 
 # dsh-test-drive
 
-当前版本 `0.3.29`。
+当前版本 `0.3.30`。
 
 **在一次性 profile 里装、启动、断言、卸载、清理——把「装一下看看能不能跑」变成可复现的流水线。**
 
@@ -405,40 +405,6 @@ pnpm pack                        # 发布 tarball
 - 测试使用真实 `Context`/`Session`/`ToolRuntime`/`LocalJobRegistry`/storage 栈 + 脚本化 subprocess provider。
 - 真实 CLI 端到端（需网络 + PATH 上的 `dsh`）：`DSH_TESTDRIVE_E2E=1 pnpm run test:e2e` —— 用真实安装冒烟循环实测本包自身 checkout。
 - 发布：`node scripts/release.mjs <x.y.z>`（升版本、CHANGELOG 落日期、重跑门禁、commit + tag；不 push）。
-
-### GitHub Action（action.yml）
-
-仓库内置一个 composite [`action.yml`](action.yml)，可在任意插件仓库里 `uses:` 复用：它在一次性隔离 profile 里驱动目标，并输出 CI 消费的报告对 —— Markdown（PR 评论）与 JUnit XML（测试报告/状态检查）。
-
-```yaml
-# .github/workflows/test-drive.yml
-name: test-drive
-on: [pull_request, workflow_dispatch]
-jobs:
-  smoke:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Drive this plugin
-        id: drive
-        uses: PerryLink/dsh-test-drive@v0.2.4
-        with:
-          target: github:${{ github.repository }}#${{ github.sha }}
-      - name: Publish JUnit
-        uses: EnricoMi/publish-unit-test-result-action@v2
-        with:
-          files: ${{ steps.drive.outputs.junit }}
-      - name: Comment the report
-        run: cat "${{ steps.drive.outputs.markdown }}"
-```
-
-`action.yml` 输入：`target`（必填）、`headless-task`（可选冒烟任务）、`dsh-version`（`dsh` CLI 规格）；输出：`markdown`、`junit`（报告路径）与 `verdict`（`pass`/`fail`/`partial`/`unknown`）。驱动本身无需密钥（install → patch 校验 → 启动冒烟 → 卸载 → 清理）；只有 capability 断言需要 `DEEPSEEK_API_KEY`，缺省时 `skipped` 而不是失败。
-
-同一对报告也可编程取得：`renderDriveResult` / `renderMatrix`（Markdown）与 `renderDriveJUnitXml` / `renderMatrixJUnitXml`（JUnit）从包根导出，作用于已结算的 `DriveResult` 或 `MatrixRecord`。
-
-配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），可重复执行：`python scripts/gen-readme-assets.py`。
-
-Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `plugin-testing`, `install-smoke`, `compatibility-matrix`, `ci`
 
 ## 家族与致谢
 

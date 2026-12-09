@@ -404,40 +404,6 @@ pnpm pack                        # el tarball publicado
 - Extremo a extremo con CLI real (requiere red + `dsh` en el PATH): `DSH_TESTDRIVE_E2E=1 pnpm run test:e2e` — conduce el propio checkout de este paquete por el bucle real de instalación y arranque.
 - Publicación: `node scripts/release.mjs <x.y.z>` (sube versión, sella el CHANGELOG, reejecuta la puerta, hace commit + tag; nunca push).
 
-### GitHub Action (action.yml)
-
-El repositorio incluye un [`action.yml`](action.yml) compuesto que reutiliza este plugin en cualquier repositorio de plugins: conduce un objetivo en un perfil desechable aislado y emite el par de informes que consume la CI — Markdown (comentario de PR) y JUnit XML (test reporter / comprobación de estado).
-
-```yaml
-# .github/workflows/test-drive.yml
-name: test-drive
-on: [pull_request, workflow_dispatch]
-jobs:
-  smoke:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Drive this plugin
-        id: drive
-        uses: PerryLink/dsh-test-drive@v0.2.4
-        with:
-          target: github:${{ github.repository }}#${{ github.sha }}
-      - name: Publish JUnit
-        uses: EnricoMi/publish-unit-test-result-action@v2
-        with:
-          files: ${{ steps.drive.outputs.junit }}
-      - name: Comment the report
-        run: cat "${{ steps.drive.outputs.markdown }}"
-```
-
-Entradas de `action.yml`: `target` (obligatoria), `headless-task` (tarea de humo opcional) y `dsh-version` (la especificación del CLI `dsh`). Salidas: `markdown`, `junit` (rutas de informe) y `verdict` (`pass`/`fail`/`partial`/`unknown`). La conducción en sí sigue sin claves (install → patch check → boot smoke → uninstall → cleanup); la aserción de capacidad es la única etapa que necesita `DEEPSEEK_API_KEY`, y sin ella queda `skipped`, nunca fallida.
-
-El mismo par de informes está disponible por código: `renderDriveResult` / `renderMatrix` (Markdown) y `renderDriveJUnitXml` / `renderMatrixJUnitXml` (JUnit) se exportan desde la raíz del paquete sobre un `DriveResult` o `MatrixRecord` ya resuelto.
-
-Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) y se pueden reejecutar sin riesgo: `python scripts/gen-readme-assets.py`.
-
-Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `plugin-testing`, `install-smoke`, `compatibility-matrix`, `ci`
-
 ## Familia y agradecimientos
 
 Este proyecto forma parte de la familia de plugins de DeepSeek Harness de [PerryLink](https://github.com/PerryLink) (todos Apache-2.0). Si te resulta útil, **una estrella ayuda a que la siguiente persona lo encuentre** — no hay nada bloqueado tras ella.

@@ -252,7 +252,7 @@ export function allTools(services: ToolServices) {
   const testDrive = defineTool({
     name: 'test_drive',
     description:
-      'Install-and-smoke test one DeepSeek Harness plugin target (a git repo spec, an npm package name, a local path, or a tarball) in an ISOLATED throwaway DSH_HOME: `dsh plugin add` → `--dump-config` patch check → headless boot smoke (FAILED-marker scan) → `dsh plugin remove` → quarantined cleanup. The host profile and real ~/.dsh are never touched. Returns a structured result (install/smoke pass/fail, durations, failure summaries) consumable by scoring pipelines. Use background: true for a long target.',
+      'Install-and-smoke test one DeepSeek Harness plugin target (a git repo spec, an npm package name, a local path, or a tarball) in a throwaway, state-isolated DSH_HOME (not a security sandbox: the child inherits the real HOME, PATH and network): `dsh plugin add` → `--dump-config` patch check → headless boot smoke (FAILED-marker scan) → `dsh plugin remove` → quarantined cleanup. The host profile and real ~/.dsh are never touched. Returns a structured result (install/smoke pass/fail, durations, failure summaries) consumable by scoring pipelines. Use background: true for a long target.',
     parameters: {
       target: {
         type: 'string',
