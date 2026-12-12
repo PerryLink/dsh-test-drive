@@ -18,6 +18,7 @@ import AgentRegistry from '@deepseek-ai/dsh-agent'
 import LocalJobRegistry from '@deepseek-ai/dsh-jobs-local'
 import { buildSessionHeader, checkSessionLog, SessionId, type Session } from '@deepseek-ai/dsh-session'
 import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import SessionStore from '@deepseek-ai/dsh-session-store'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import Storage from '@deepseek-ai/dsh-storage'
@@ -230,7 +231,9 @@ export const FAKE_DSH_BIN = '/fake/dsh.js'
  * @returns the entered and announced session.
  */
 export function createSession(ctx: Context, id: SessionId): Session {
-  const data = new ArraySessionData(checkSessionLog(id, buildSessionHeader(id), undefined, undefined, 'snapshot'))
+  const sessionData = ctx.get('sessionData')
+  if (sessionData === undefined) throw new Error('harness: createSession requires the sessionData service (mount PersistedSessionDataService first)')
+  const data = new ArraySessionData(checkSessionLog(id, buildSessionHeader(id), undefined, undefined, 'snapshot'), sessionData)
   const session = ctx.sessions.prepare(data, { mode: 'create' })
   ctx.effect(function* () {
     const detach = ctx.sessions.enter(session)
@@ -258,6 +261,9 @@ export function createSession(ctx: Context, id: SessionId): Session {
 export async function mountHarness(options: HarnessOptions = {}): Promise<Harness> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  // 0.3: array data binds the creating `sessionData` service and the
+  // projection registry (hence AgentRegistry) injects it; mount it first.
+  await ctx.plugin(PersistedSessionDataService)
   // 0.2.2's AgentRegistry injects `sessionProjections`; the host composition
   // mounts session → session-projection → agent, so mirror that order here.
   await ctx.plugin(SessionProjectionRegistry)
