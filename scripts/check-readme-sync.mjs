@@ -3,14 +3,14 @@
 // Chinese source, state the install command, and contain every
 // configuration-table key. Section headings may be translated; key names are
 // code tokens and stay identical across languages. The legacy dashed files no
-// longer exist, so the checklist is README.md + README.en.md; the dotted
+// longer exist, so the checklist is README.md + README-en.md; the dotted
 // translations are covered by the repo-level README self-check.
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README.md', 'README.en.md']
+const FILES = ['README.md', 'README-en.md']
 const INSTALL_COMMAND = 'dsh plugin --profile web add dsh-test-drive'
 
 const failures = []
