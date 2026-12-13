@@ -14,5 +14,40 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-test-drive-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "input_constructed": true,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:21:55.044Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-test-drive-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-aa/toolview-test-drive-20261213/session.v4.jsonl",
+      "tool": "test_drive",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-aa/spec-dsh-test-drive.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-aa/scripts/capture-real.mjs <token-url-file> toolview-test-drive-20261213 test_drive docs/assets/dsh-test-drive-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "input_construction": "input_constructed: true. This repo ships no samples, so the target and the dsh CLI answers are the repo's own scripted test fixture (tests/tools.spec.ts PASS_SCRIPTS, target npm name dsh-click). The drive pipeline itself ran for real through the repo's Cordis/ToolRuntime/jobs/storage harness (DriveRunner, real storage domain, real tool registry) and the output is the plugin's genuine renderDriveResult() Markdown. A real-CLI drive was attempted first: the host (dsh 0.3.0-rc.1) correctly rejects this repo's own published engines range (<0.3.0) with \"installation rejected ... incompatible\", so no genuine pass over a real CLI is possible from this host; that real failed drive is reported in fixtures-aa/README-aa.md.",
+      "selectors": {
+        "tool_card": "[data-tool=\"test_drive\"]",
+        "card_state_ok": "[data-tool=\"test_drive\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"test_drive\"] [data-disclosure-row]"
+      },
+      "image_sha256": "575fa658e51a02575a2e513ad203769c2156ff2e58fd084030f2fd38ace11853",
+      "image_bytes": 111887,
+      "session_fixture_sha256": "7e7422eb6cde42b92a3b03a5043577f9cbf8b13f148a117ceaa27b4531034af3",
+      "spec_sha256": "6bf26e55190117355841bca0f51306d823c31080c9aec9b70bbef0ae40c8b542",
+      "alt": "dsh-test-drive real tool-result card: the test_drive call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine the genuine drive report (six-stage pipeline install / config / smoke / capability / uninstall / cleanup, verdict \u2705 pass, the isolation note and the installed dsh-click@0.2.0)",
+      "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>test_drive</code> tool result \u2014 the input is the repo's own scripted subprocess fixtures from `tests/tools.spec.ts` (`PASS_SCRIPTS`; target = the npm package name `dsh-click`) and the output is the tool's genuine the genuine drive report (six-stage pipeline install / config / smoke / capability / uninstall / cleanup, verdict \u2705 pass, the isolation note and the installed dsh-click@0.2.0). The session is a fixture built from the real tool output and loaded by the host, not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-test-drive-tool-card-2026-12-13.png"
 }

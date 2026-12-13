@@ -102,6 +102,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.35] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-test-drive-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `test_drive` drive report (six-stage pipeline install / config / smoke / capability / uninstall / cleanup, verdict ✅ pass, isolation note, installed dsh-click@0.2.0). The drive pipeline ran through the repo's real Cordis/ToolRuntime/jobs/storage harness; the `dsh` CLI process answers are the repo's own scripted subprocess fixtures (`tests/tools.spec.ts` PASS_SCRIPTS), recorded as `input_constructed: true` in `capture.json`. `capture.json` and `screenshots.json` are updated so the capture is recorded as `real: true` with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.3.35; `src/version.ts` bumped with `package.json`. Generated banner/flow/demo images stay in docs/assets as illustrative mockups. No code/API change.
+
 ## [0.3.34] - 2026-12-13
 
 ### Changed

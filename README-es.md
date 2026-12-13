@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-hero-en-light.webp" width="100%" alt="dsh-test-drive: a la izquierda el nombre del plugin y dos frases de valor; a la derecha el recibo de una prueba real — objetivo dsh-click, id de ejecución tdr_0b9b…, las seis etapas con su estado y duración, la franja de aislamiento (DSH_HOME, directorio de trabajo y pnpm store desechables; el perfil anfitrión con 0 lecturas y 0 escrituras) y la línea de veredicto con el registro dsh-test-drive/v1">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-test-drive: la llamada test_drive expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe real de la prueba (tubería de seis etapas install / config / smoke / capability / uninstall / cleanup, verdict ✅ pass, la nota de aislamiento y dsh-click@0.2.0 instalado)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>test_drive</code> — la entrada son los fixtures de subproceso guionizados del repositorio en `tests/tools.spec.ts` (`PASS_SCRIPTS`; objetivo = el nombre de paquete npm `dsh-click`) y la salida es informe real de la prueba (tubería de seis etapas install / config / smoke / capability / uninstall / cleanup, verdict ✅ pass, la nota de aislamiento y dsh-click@0.2.0 instalado). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-test-drive
 
@@ -44,6 +43,8 @@ dsh plugin --profile <name> add dsh-test-drive
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-flow-v5-dark.svg">
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-flow-v5-light.svg" width="100%" alt="Estructura de dsh-test-drive: una raíz temporal propia dibujada como sala limpia — dentro están las tres subraíces desechables (home/, workspace/, pnpm-store/) y la columna vertical de cinco etapas install → config → smoke → capability → uninstall; en el suelo está el desagüe finally (plan dry-run → renombrado a cuarentena → reintentos de borrado) por el que pasan pass, fail, tiempo agotado y aborto. Fuera, a la izquierda, las tres superficies de entrada, los tipos de objetivo y el perfil anfitrión que nunca se abre; a la derecha, el registro dsh-test-drive/v1, las reglas de veredicto ordenadas y la matriz de lote de /testdrive">
 </picture>
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-test-drive-tool-card-2026-12-13.png`: `test_drive` se ejecutó mediante el harness de pruebas real de Cordis/ToolRuntime/jobs/storage del repositorio (ejecución local de `tool.execute()` + `tool.output.render()`); las respuestas del CLI `dsh` son los fixtures de subproceso guionizados del propio repositorio en `tests/tools.spec.ts` (`PASS_SCRIPTS`; objetivo = el nombre de paquete npm `dsh-click`; `input_constructed: true` y registrado en el `capture.json` contiguo). Su salida se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH dsh-v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos y siguen siendo mockups ilustrativos.
 
 ![dsh-test-drive: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-demo.gif)
 

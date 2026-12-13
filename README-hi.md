@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-hero-en-light.webp" width="100%" alt="dsh-test-drive: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर एक वास्तविक ड्राइव की रसीद — लक्ष्य dsh-click, रन आईडी tdr_0b9b…, छह चरणों की स्थिति और अवधि, आइसोलेशन पट्टी (थ्रोअवे DSH_HOME, कार्य निर्देशिका, pnpm store; होस्ट प्रोफ़ाइल पर 0 पढ़ना / 0 लिखना) और वर्डिक्ट पंक्ति तथा dsh-test-drive/v1 रिकॉर्ड">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-tool-card-2026-12-13.png" width="100%" alt="dsh-test-drive का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में test_drive कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और वास्तविक ड्राइव रिपोर्ट (छह-चरण पाइपलाइन install / config / smoke / capability / uninstall / cleanup, verdict ✅ pass, आइसोलेशन नोट और इंस्टॉल किया गया dsh-click@0.2.0)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>test_drive</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी के `tests/tools.spec.ts` की स्क्रिप्टेड सबप्रोसेस fixtures (`PASS_SCRIPTS`; लक्ष्य = npm पैकेज नाम `dsh-click`) है और आउटपुट वास्तविक ड्राइव रिपोर्ट (छह-चरण पाइपलाइन install / config / smoke / capability / uninstall / cleanup, verdict ✅ pass, आइसोलेशन नोट और इंस्टॉल किया गया dsh-click@0.2.0)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-test-drive
 
@@ -44,6 +43,8 @@ dsh plugin --profile <name> add dsh-test-drive
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-flow-v5-dark.svg">
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-flow-v5-light.svg" width="100%" alt="dsh-test-drive की संरचना: एक स्वामित्व वाली अस्थायी रूट को क्लीन-रूम लिफ़ाफ़े के रूप में दिखाया गया है — भीतर तीन थ्रोअवे उप-रूट (home/, workspace/, pnpm-store/) और पाँच चरणों की ऊर्ध्वाधर रीढ़ install → config → smoke → capability → uninstall; तल पर finally ड्रेन (dry-run योजना → क्वारंटीन नाम-परिवर्तन → विलोपन पुनःप्रयास) है जिससे pass, fail, टाइमआउट और abort सब गुज़रते हैं। बाईं ओर बाहर तीन प्रवेश सतहें, लक्ष्य प्रकार और वह होस्ट प्रोफ़ाइल है जो कभी नहीं खुलती; दाईं ओर dsh-test-drive/v1 रिकॉर्ड, क्रमबद्ध वर्डिक्ट नियम और /testdrive बैच मैट्रिक्स हैं">
 </picture>
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-test-drive-tool-card-2026-12-13.png`: `test_drive` रिपॉज़िटरी के `tests/tools.spec.ts` की स्क्रिप्टेड सबप्रोसेस fixtures (`PASS_SCRIPTS`; लक्ष्य = npm पैकेज नाम `dsh-click`) पर रिपॉज़िटरी के वास्तविक Cordis/ToolRuntime/jobs/storage टेस्ट हार्नेस से चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`); `dsh` CLI प्रक्रिया के उत्तर रिपॉज़िटरी के ही `tests/tools.spec.ts` स्क्रिप्टेड fixtures `PASS_SCRIPTS` हैं (लक्ष्य = npm पैकेज नाम `dsh-click`; `input_constructed: true`, पास के `capture.json` में दर्ज)। इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ![dsh-test-drive का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-demo.gif)
 

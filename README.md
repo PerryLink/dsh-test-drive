@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-hero-zh-light.webp" width="100%" alt="dsh-test-drive 配图：左列是插件名与两行价值句；右侧是一次真实实测的回执——目标 dsh-click、运行 id tdr_0b9b…、install、config、smoke、capability、uninstall、cleanup 六段的状态与耗时，隔离条写明一次性 DSH_HOME、工作目录与 pnpm store 且宿主 profile 零读写，底部是 verdict 行与 dsh-test-drive/v1 记录出口">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-tool-card-2026-12-13.png" width="100%" alt="dsh-test-drive 真实工具结果卡片：DeepSeek Harness Web UI 中 test_drive 工具调用展开后的输入参数与工具真实返回的驱动报告（六段流水线 install / config / smoke / capability / uninstall / cleanup，verdict ✅ pass，隔离说明与安装版本 dsh-click@0.2.0）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>test_drive</code> 工具结果的真实渲染——输入为仓内 `tests/tools.spec.ts` 的脚本化子进程夹具（`PASS_SCRIPTS`，目标为 npm 包名 `dsh-click`），输出是工具真实返回的驱动报告（六段流水线 install / config / smoke / capability / uninstall / cleanup，verdict ✅ pass，隔离说明与安装版本 dsh-click@0.2.0）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-test-drive
 
-当前版本 `0.3.34`。
+当前版本 `0.3.35`。
 
 **在一次性 profile 里装、启动、断言、卸载、清理——把「装一下看看能不能跑」变成可复现的流水线。**
 
@@ -50,6 +49,8 @@ dsh plugin --profile <name> add dsh-test-drive
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-flow-v5-dark.svg">
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-flow-v5-light.svg" width="100%" alt="dsh-test-drive 结构图：本插件拥有的一个临时根被画成隔离舱——舱内是 home/、workspace/、pnpm-store/ 三个一次性子根与 install → config → smoke → capability → uninstall 五段竖向阶段脊；舱底是 finally 排空闸（dry-run 计划 → 隔离改名 → 删除重试），pass、fail、超时、中止都走这一条。舱外左侧是入口三表面、目标类型与从不被打开的宿主 profile；右侧出舱的是 dsh-test-drive/v1 结构化记录、有序判定规则与 /testdrive 批矩阵">
 </picture>
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-test-drive-tool-card-2026-12-13.png`：`test_drive` 经仓内真实的 Cordis/ToolRuntime/jobs/storage 测试挂载执行（本地 `tool.execute()` + `tool.output.render()`）；`dsh` CLI 进程的回答取自仓内 `tests/tools.spec.ts` 的脚本化子进程夹具 `PASS_SCRIPTS`，目标为 npm 包名 `dsh-click`（`input_constructed: true`，构造说明记在同目录 `capture.json`）。其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ## 三步上手
 

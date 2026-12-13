@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-hero-en-light.webp" width="100%" alt="dsh-test-drive: the plugin name and two value lines on the left; on the right the receipt of one real drive — target dsh-click, run id tdr_0b9b…, the six stages with their status words and durations, an isolation strip naming the throwaway DSH_HOME, working directory and pnpm store while the host profile is never read or written, and the verdict line plus the dsh-test-drive/v1 record outlet">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-tool-card-2026-12-13.png" width="100%" alt="dsh-test-drive real tool-result card: the test_drive call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine drive report (six-stage pipeline install / config / smoke / capability / uninstall / cleanup, verdict ✅ pass, the isolation note and the installed dsh-click@0.2.0)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>test_drive</code> tool result — the input is the repo's own scripted subprocess fixtures from `tests/tools.spec.ts` (`PASS_SCRIPTS`; target = the npm package name `dsh-click`) and the output is the tool's genuine drive report (six-stage pipeline install / config / smoke / capability / uninstall / cleanup, verdict ✅ pass, the isolation note and the installed dsh-click@0.2.0). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-test-drive
 
-Current version `0.3.34`.
+Current version `0.3.35`.
 
 **Install, boot, assert, uninstall, clean up inside a throwaway profile — turn "does it even run?" into a reproducible pipeline.**
 
@@ -46,6 +45,8 @@ dsh plugin --profile <name> add dsh-test-drive
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-flow-v5-dark.svg">
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-flow-v5-light.svg" width="100%" alt="dsh-test-drive structure: one owned temp root drawn as a clean-room envelope — inside are the three throwaway sub-roots (home/, workspace/, pnpm-store/) and the vertical five-stage spine install → config → smoke → capability → uninstall; at the floor is the finally drain (dry-run plan → quarantine rename → delete retries) that pass, fail, timeout and abort all go through. Outside on the left are the three entry surfaces, the target kinds and the host profile that is never opened; outside on the right are the dsh-test-drive/v1 record, the ordered verdict rules and the /testdrive batch matrix">
 </picture>
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-test-drive-tool-card-2026-12-13.png`: `test_drive` was executed through the repo's real Cordis/ToolRuntime/jobs/storage test harness (locally running `tool.execute()` + `tool.output.render()`); the `dsh` CLI process answers are the repo's own scripted subprocess fixtures from `tests/tools.spec.ts` (`PASS_SCRIPTS`; target = the npm package name `dsh-click`; flagged `input_constructed: true` and recorded in the neighbouring `capture.json`). Its output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
 
 ## Three-step setup
 
