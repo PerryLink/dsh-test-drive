@@ -7,7 +7,7 @@
 
 # dsh-test-drive
 
-Current version `0.3.33`.
+Current version `0.3.34`.
 
 **Install, boot, assert, uninstall, clean up inside a throwaway profile — turn "does it even run?" into a reproducible pipeline.**
 
@@ -185,9 +185,9 @@ Verdict rules: an install failure, a boot failure (`smoke.fail`), or a capabilit
 
 ### Examples
 
-![dsh-test-drive: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-demo.gif)
+![dsh-test-drive: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-test-drive/main/docs/assets/dsh-test-drive-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 
