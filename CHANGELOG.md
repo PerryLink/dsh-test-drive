@@ -102,6 +102,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.36] - 2026-12-13
+
+### Fixed
+
+- `engines.dsh` now accepts `0.3.0-0 <0.4.0-0`: the previous range excluded `0.3.0-rc.1` (the `<0.3.0-0` bound excludes 0.3.0 prereleases), so the bundle was rejected by the current host. No runtime change.
+
 ## [0.3.35] - 2026-12-13
 
 ### Changed
