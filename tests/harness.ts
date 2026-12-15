@@ -308,7 +308,9 @@ export async function mountHarness(options: HarnessOptions = {}): Promise<Harnes
   // host, so `scopeOf` walks inside jobs-local the way production does.
   const agentCtx = ctx.plugin(() => {}).ctx
   const agent = makeAgent(session, agentCtx)
-  if (options.jobs !== false) ctx.agents.register(agent)
+  // 0.3.0-rc.2 exposes enter() as the public registration primitive;
+  // register() was removed from the AgentRegistry type surface.
+  if (options.jobs !== false) ctx.agents.enter(agent)
   return { ctx, session, agent, subprocess, commands, backend }
 }
 

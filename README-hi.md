@@ -6,7 +6,7 @@
 
 # dsh-test-drive
 
-वर्तमान संस्करण `0.3.36`।
+वर्तमान संस्करण `0.3.37`।
 
 **एक डिस्पोज़ेबल प्रोफ़ाइल में इंस्टॉल, बूट, दावा, अनइंस्टॉल और सफ़ाई — «यह चलता भी है क्या?» को दोहराने योग्य पाइपलाइन बना दें।**
 
@@ -17,7 +17,7 @@ DeepSeek Harness प्लगइनों के लिए आइसोलेट
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-test-drive?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-test-drive)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-test-drive/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-test-drive/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -372,7 +372,7 @@ isError=true; error.message=dsh-test-drive: target must be a non-empty string
 
 | सतह | स्थिति |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4` (GitHub tag, 2026-11-18 को सत्यापित: पूर्ण गेट शृंखला + profile इंस्टॉल स्मोक)। npm निर्भरता पंक्तियाँ `0.1.2-rc.1` और `0.1.7-rc.2`; `engines.dsh`: `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0` |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (GitHub tag, 2026-12-12 को सत्यापित; 2026-11-18 का पूर्व आधार `dsh-v0.2.2-rc.4` पर पूर्ण गेट शृंखला + profile इंस्टॉल स्मोक कवर करता था). npm निर्भरता पंक्ति `0.3.0-rc.1`; `engines.dsh`: `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | पैकेज प्रबंधक | `pnpm@11.7.0` |
 | प्लेटफ़ॉर्म | Windows / macOS / Linux (शुद्ध host प्लगइन, कोई UI आधा नहीं) |

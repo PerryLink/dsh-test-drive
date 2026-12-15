@@ -46,7 +46,7 @@ export type { DriveResult, MatrixRecord, MatrixRow, StageStatus, SmokeStatus, Dr
 export { sanitizeTarget, sanitizeOutput, redactSecrets, tailText, redactTempPath, REDACTED } from './sanitize.ts'
 export { TempWorkspaceRegistry, OWNED_PREFIX, QUARANTINE_PREFIX, removeWithRetries } from './workspace.ts'
 export type { TempWorkspace, CleanupOutcome } from './workspace.ts'
-export { DshDriver, classifyTarget, parseNpmShim, parseDumpLayers, dumpMentionsPackage, hasBootFailure, isGitLike, parseIgnoredBuildScript, TEMPLATE_BUNDLES, BOOT_FAILURE_MARKERS, anchorLocalTarget } from './driver.ts'
+export { DshDriver, classifyTarget, parseNpmShim, parseDumpLayers, dumpMentionsPackage, hasBootFailure, isGitLike, parseIgnoredBuildScript, parseIgnoredBuildScripts, TEMPLATE_BUNDLES, BOOT_FAILURE_MARKERS, anchorLocalTarget } from './driver.ts'
 export type { ChildRunResult, InstalledPackage } from './driver.ts'
 export { DriveRunner, freshId, progressLine, RUN_ID_PREFIX, MATRIX_ID_PREFIX } from './drive.ts'
 export type { DriveDeps, DriveOptions } from './drive.ts'

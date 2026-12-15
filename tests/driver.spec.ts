@@ -13,7 +13,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
 import { analyzeSessionLog } from '../src/capability.ts'
 import { resolveConfig } from '../src/config.ts'
-import { DshDriver, anchorLocalTarget, classifyTarget, dumpMentionsPackage, hasBootFailure, isGitLike, parseDumpLayers, parseIgnoredBuildScript, parseNpmShim } from '../src/driver.ts'
+import { DshDriver, anchorLocalTarget, classifyTarget, dumpMentionsPackage, hasBootFailure, isGitLike, parseDumpLayers, parseIgnoredBuildScript, parseIgnoredBuildScripts, parseNpmShim } from '../src/driver.ts'
 import { FAKE_DSH_BIN, FakeSubprocessRuntime } from './harness.ts'
 
 const homes: string[] = []
@@ -97,6 +97,11 @@ describe('parseNpmShim', () => {
 describe('parseIgnoredBuildScript', () => {
   it('extracts the blocked package name', () => {
     expect(parseIgnoredBuildScript('Ignored build scripts: dsh-click. Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.')).toBe('dsh-click')
+  })
+  it('extracts every blocked package name from a comma list', () => {
+    expect(parseIgnoredBuildScripts('Ignored build scripts: @scope/one, two. Run "pnpm approve-builds".')).toEqual(['@scope/one', 'two'])
+    expect(parseIgnoredBuildScripts('Ignored build scripts: lodash.merge, two. Run')).toEqual(['lodash.merge', 'two'])
+    expect(parseIgnoredBuildScript('Ignored build scripts: @scope/one, two. Run')).toBe('@scope/one')
   })
   it('returns undefined without the hint', () => {
     expect(parseIgnoredBuildScript('ERR_PNPM network error')).toBeUndefined()

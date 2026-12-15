@@ -129,9 +129,21 @@ export function classifyTarget(spec: string): TargetKind {
   return 'repo'
 }
 
-/** Extract the package name pnpm reports as blocked: `Ignored build scripts: <name>.` */
+/** Extract every package pnpm reports as blocked: `Ignored build scripts: a, b.` */
+export function parseIgnoredBuildScripts(output: string): string[] {
+  const match = /ignored build scripts:?\s*(.+?)\.(?:\s|$)/iu.exec(output)
+  if (match === null) return []
+  const names = []
+  for (const raw of (match[1] ?? '').split(/[,\r\n]+/u)) {
+    const name = raw.trim()
+    if (/^(?:@[a-z0-9][a-z0-9@/._-]*\/)?[a-z0-9][a-z0-9@/._-]*$/iu.test(name)) names.push(name)
+  }
+  return [...new Set(names)]
+}
+
+/** Back-compat single-name view of {@link parseIgnoredBuildScripts}. */
 export function parseIgnoredBuildScript(output: string): string | undefined {
-  return /ignored build scripts:?\s*([a-z0-9][a-z0-9@/._-]*?)\s*\./iu.exec(output)?.[1]
+  return parseIgnoredBuildScripts(output)[0]
 }
 
 /** Extract `# == <label>` layer labels from a `--dump-config` output. */
@@ -286,12 +298,19 @@ export class DshDriver {
     }
   }
 
-  /** Write the profile's pnpm-workspace.yaml allowBuilds entry for one package. */
-  async writeAllowBuilds(profileDir: string, packageName: string): Promise<void> {
+  /** Write the profile's pnpm-workspace.yaml allowBuilds entries for the blocked packages. */
+  async writeAllowBuilds(profileDir: string, packageNames: string | readonly string[]): Promise<void> {
     await mkdir(profileDir, { recursive: true })
-    const key = packageName.replace(/'/gu, "''")
-    await writeFile(join(profileDir, 'pnpm-workspace.yaml'), `allowBuilds:\n  '${key}': true\n`, 'utf8')
-    this.deps.log(`test-drive: allowlisted prepare build for ${packageName} in ${join(profileDir, 'pnpm-workspace.yaml')}`)
+    const names = typeof packageNames === 'string' ? [packageNames] : [...packageNames]
+    const entries = names.map(name => `  '${name.replace(/'/gu, "''")}': true`).join('\n')
+    const file = join(profileDir, 'pnpm-workspace.yaml')
+    let existing = ''
+    try { existing = await readFile(file, 'utf8') } catch { /* fresh profile */ }
+    const yaml = /^allowBuilds:\s*$/mu.test(existing)
+      ? existing.replace(/^allowBuilds:\s*$/mu, `allowBuilds:\n${entries}`)
+      : `${existing.trimEnd() === '' ? '' : `${existing.trimEnd()}\n`}allowBuilds:\n${entries}\n`
+    await writeFile(file, yaml, 'utf8')
+    this.deps.log(`test-drive: allowlisted prepare build for ${names.join(', ')} in ${file}`)
   }
 
   /**
@@ -303,8 +322,8 @@ export class DshDriver {
     const args = ['plugin', '--profile', config.profileName, 'add', target]
     const first = await this.run(args, options)
     const combined = `${first.stdout}\n${first.stderr}`
-    const blocked = config.allowBuilds ? parseIgnoredBuildScript(combined) : undefined
-    if (first.exitCode === 0 || blocked === undefined) {
+    const blocked = config.allowBuilds ? parseIgnoredBuildScripts(combined) : []
+    if (first.exitCode === 0 || blocked.length === 0) {
       return { run: first, attempts: 1, allowBuildsNeeded: false }
     }
     await this.writeAllowBuilds(join(options.home, 'profiles', config.profileName), blocked)

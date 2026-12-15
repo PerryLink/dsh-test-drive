@@ -102,8 +102,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.37] - 2026-12-15
+
 ### Fixed
 
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies aligned to the 0.3 line.
 - Docs: the Spanish, Portuguese and Hindi READMEs now carry the "current version" line (`0.3.36`), matching the Chinese and English editions and `package.json`. No code/API change.
 
 ## [0.3.36] - 2026-12-13
