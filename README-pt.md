@@ -6,13 +6,13 @@
 
 # dsh-test-drive
 
-Versão atual `0.3.37`.
+Versão atual `0.3.38`.
 
 **Instalar, iniciar, verificar, desinstalar e limpar dentro de um perfil descartável: transforme «isso sequer sobe?» em um pipeline reproduzível.**
 
 Testes isolados de instalação e inicialização para plugins do DeepSeek Harness: cada alvo recebe sua própria raiz, `mkdtemp` (um `DSH_HOME` descartável, um diretório de trabalho descartável e um pnpm store redirecionado), seu `~/.dsh` real nunca é lido nem gravado, e o resultado é um registro estruturado que as ferramentas seguintes podem consumir.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -372,7 +372,7 @@ O `dsh-test-drive` expõe duas ferramentas e um comando, e não entra nas costur
 
 | Superfície | Estado |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (tag do GitHub, verificado em 2026-12-12; a base anterior de 2026-11-18 em `dsh-v0.2.2-rc.4` cobriu cadeia completa de portões + smoke de instalação de perfil). Linha npm `0.3.0-rc.1`; `engines.dsh`: `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4` (tag do GitHub, verificado em 2026-12-18; a base anterior de 2026-11-18 em `dsh-v0.2.2-rc.4` cobriu cadeia completa de portões + smoke de instalação de perfil). Linha npm `0.3.0-rc.4`; `engines.dsh`: `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Gerenciador de pacotes | `pnpm@11.7.0` |
 | Plataforma | Windows / macOS / Linux (plugin de host puro, sem metade de UI) |
