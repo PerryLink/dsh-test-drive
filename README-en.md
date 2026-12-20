@@ -6,7 +6,7 @@
 
 # dsh-test-drive
 
-Current version `0.3.38`.
+Current version `0.3.39`.
 
 **Install, boot, assert, uninstall, clean up inside a throwaway profile — turn "does it even run?" into a reproducible pipeline.**
 

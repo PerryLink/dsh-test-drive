@@ -6,7 +6,7 @@
 
 # dsh-test-drive
 
-Versión actual `0.3.38`.
+Versión actual `0.3.39`.
 
 **Instalar, arrancar, verificar, desinstalar y limpiar dentro de un perfil desechable: convierte «¿esto siquiera arranca?» en un pipeline reproducible.**
 
