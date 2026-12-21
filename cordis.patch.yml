@@ -5,7 +5,7 @@
 # uncomment only the keys you override (defaults come from the Schemastery
 # Config schema; see README § Configuration for the full table).
 - insert:
-    - id: test-drive
+    - id: perrylink-test-drive
       name: dsh-test-drive
       config:
         # Profile template initialized inside each throwaway DSH_HOME.
