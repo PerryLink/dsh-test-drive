@@ -1,6 +1,6 @@
 {
   "name": "dsh-test-drive",
-  "version": "0.3.40",
+  "version": "0.3.41",
   "description": "Isolated install-and-smoke test drives for DeepSeek Harness plugins: installs a repo or npm package into a throwaway DSH_HOME profile, checks bundle patches and boot logs, emits a JSON/Markdown pass/fail matrix for scoring, and quarantines all temp directories",
   "repository": {
     "type": "git",
