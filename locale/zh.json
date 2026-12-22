@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "装机试驾",
-    "description": "在一次性 profile 里装、启动、断言、卸载、清理——把「装一下看看能不能跑」变成可复现的流水线。"
+    "description": "在一次性 profile 里装、启动、断言、卸载、清理——把「装一下看看能不能跑」变成可复现的流水线。",
+    "detail": "详见 README.md 与 docs/configuration.md：每个目标独占独立 mkdtemp 临时根（隔离 DSH_HOME、工作区与 pnpm store），宿主机 ~/.dsh 永不被读写，输出 dsh-test-drive/v1 结构化记录。"
   }
 }

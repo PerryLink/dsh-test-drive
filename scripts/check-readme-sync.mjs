@@ -1,17 +1,16 @@
-// README sync gate (A mode: the Chinese README.md is the source of truth).
+// Five-language README sync gate (the Chinese README.md is the source of truth).
 // Every checked README must carry the same number of `## ` sections as the
 // Chinese source, state the install command, and contain every
 // configuration-table key. Section headings may be translated; key names are
-// code tokens and stay identical across languages. The legacy dashed files no
-// longer exist, so the checklist is README.md + README-en.md; the dotted
-// translations are covered by the repo-level README self-check.
+// code tokens and stay identical across languages.
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README.md', 'README-en.md']
+const FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
 const INSTALL_COMMAND = 'dsh plugin --profile web add dsh-test-drive'
+const HEADER_CELLS = new Set(['Key', 'Flag', 'Option', 'Name', 'Setting', 'Field', '键', '配置键', '配置项', '参数', '选项', '字段', 'Clave', 'Chave', 'कुंजी'])
 
 const failures = []
 const read = (file) => {
@@ -35,11 +34,14 @@ const configKeysOf = (text) => {
   const end = lines.findIndex((line, index) => index > start && /^##\s+/u.test(line))
   const section = lines.slice(start, end === -1 ? undefined : end)
   const keys = []
-  for (const line of section) {
+  for (let i = 0; i < section.length; i++) {
+    const line = section[i]
     if (!line.startsWith('|')) continue
+    const nextLine = section[i + 1] ?? ''
+    if (/^\|\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$/u.test(nextLine)) continue
     const cells = line.split('|').map(cell => cell.trim())
     const key = cells[1]
-    if (key === undefined || key === '' || key === 'Key' || key === '键' || /^-+$/u.test(key)) continue
+    if (key === undefined || key === '' || HEADER_CELLS.has(key) || /^[\s:-]+$/u.test(key)) continue
     const tokens = [...key.matchAll(/`([^`]+)`/gu)].map(match => match[1])
     if (tokens.length > 0) keys.push(...tokens)
     else keys.push(key)
@@ -53,7 +55,7 @@ if (source === undefined) process.exit(1)
 const expectedSections = sectionCount(source)
 const expectedKeys = configKeysOf(source)
 
-for (let index = 1; index < FILES.length; index++) {
+for (let index = 0; index < FILES.length; index++) {
   const file = FILES[index]
   const text = contents[index]
   if (text === undefined || text === '') continue

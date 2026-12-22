@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Test Drive",
-    "description": "Isolated install-and-smoke test drives for DeepSeek Harness plugins: every target gets its own, mkdtemp root (a throwaway DSHHOME, a throwaway working directory, a redirected pnpm store), your real /.dsh is never read or written, and the result is a structured record downstream tools can consume."
+    "description": "Isolated install-and-smoke test drives for DeepSeek Harness plugins in a throwaway mkdtemp DSH_HOME profile, emitting structured dsh-test-drive/v1 pass/fail records.",
+    "detail": "See README-en.md and docs/configuration.md: every run uses an isolated DSH_HOME, workspace, and pnpm store without reading or writing your real ~/.dsh, then quarantines and removes all owned temp directories."
   }
 }
