@@ -25,10 +25,13 @@ dsh plugin --profile web add dsh-test-drive
 2. Reload the profile and verify the plugin mounted:
 
 ```sh
+# macOS / Linux
 dsh --profile web --dump-config | grep -A3 'id: test-drive'
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String -Pattern 'id: test-drive' -Context 0,3
 ```
 
-3. Run an isolated test drive against an npm package, GitHub repo, or local directory:
+3. Run an isolated test drive against an npm package, GitHub repo, or local directory (try in chat: `Run test_drive on dsh-click in an isolated profile and summarize the 6-stage result`):
 
 ```text
 test_drive({ target: "dsh-click" })

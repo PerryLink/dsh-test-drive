@@ -26,6 +26,8 @@ dsh plugin --profile web add dsh-test-drive
 
 ```sh
 dsh --profile web --dump-config | grep -A3 'id: test-drive'
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String 'id: test-drive'
 ```
 
 3. Ejecuta una prueba aislada sobre un paquete npm, repositorio de GitHub o directorio local:

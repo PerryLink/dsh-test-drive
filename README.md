@@ -25,10 +25,13 @@ dsh plugin --profile web add dsh-test-drive
 2. 重启 profile 并确认挂载生效：
 
 ```sh
+# macOS / Linux
 dsh --profile web --dump-config | grep -A3 'id: test-drive'
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String -Pattern 'id: test-drive' -Context 0,3
 ```
 
-3. 对单个 npm 包、GitHub 仓库或本地目录发起隔离试驾：
+3. 对单个 npm 包、GitHub 仓库或本地目录发起隔离试驾（对话中直接说：`用 test_drive 在隔离环境里试驾 dsh-click 并汇报六段流水线结果`）：
 
 ```text
 test_drive({ target: "dsh-click" })
