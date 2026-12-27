@@ -10,6 +10,11 @@
 
 *真实截图（2026-12-13，DSH `dsh-v0.3.0-rc.1`）：Web UI 中 `test_drive` 工具返回的六段流水线报告（`install` / `config` / `smoke` / `capability` / `uninstall` / `cleanup`，判定 `pass`）。*
 
+
+### 装完后第一句试试
+
+> 使用 dsh-test-drive 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-test-drive` 是面向 DeepSeek Harness 插件的隔离式安装冒烟实测流水线：每次运行都在独立 `mkdtemp` 临时根（一次性 `DSH_HOME`、一次性工作区与重定向 pnpm store）内完成安装、配置核对、无头启动、可选能力断言、卸载与隔离清理，宿主机 `~/.dsh` 全程不被读写，最终输出 `schema: "dsh-test-drive/v1"` 结构化记录。
@@ -82,7 +87,7 @@ test_drive({ target: "dsh-click" })
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 最近核验 `dsh-v0.4.0-alpha.1`（2026-12-24）
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

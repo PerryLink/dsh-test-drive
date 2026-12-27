@@ -67,9 +67,15 @@ export function apply(ctx: Context, config: Config): void {
   const resolved = resolveConfig(config)
   const log = (line: string): void => { ctx.logger('test-drive').info(line) }
 
+  const fiber = (ctx as { fiber?: { signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> } }).fiber
+
   const temp = new TempWorkspaceRegistry(log)
-  ctx.effect(() => () => {
-    void temp.disposeAll().catch((error: unknown) => log(`teardown cleanup failed: ${String(error)}`))
+  ctx.effect(() => async () => {
+    try {
+      await temp.disposeAll()
+    } catch (error: unknown) {
+      log(`teardown cleanup failed: ${String(error)}`)
+    }
   }, 'dsh-test-drive temp registry teardown')
 
   // Single-flight domain open; failures surface at first use (the earliest
@@ -80,8 +86,13 @@ export function apply(ctx: Context, config: Config): void {
     : (async () => storageDomain.open(driveDomainSpec))()
   domainPromise.catch((error: unknown) => { log(`report domain unavailable: ${String(error)}`) })
   const domain = (): typeof domainPromise => domainPromise
-  ctx.effect(() => () => {
-    void domainPromise.then(handle => handle.close()).catch(() => { /* open failure has nothing to close */ })
+  ctx.effect(() => async () => {
+    try {
+      const handle = await domainPromise
+      await handle.close()
+    } catch {
+      /* open failure has nothing to close */
+    }
   }, 'dsh-test-drive report domain close')
 
   const driver = new DshDriver({ ctx, config: resolved, log })
@@ -104,5 +115,10 @@ export function apply(ctx: Context, config: Config): void {
 
   // Warm the dsh location once at load: a missing CLI then fails the first
   // drive immediately instead of mid-pipeline.
-  void driver.locate().catch((error: unknown) => { log(`dsh CLI unavailable: ${String(error)}`) })
+  if (!fiber?.signal?.aborted) {
+    const locateTask = driver.locate().catch((error: unknown) => {
+      if (!fiber?.signal?.aborted) log(`dsh CLI unavailable: ${String(error)}`)
+    })
+    void (fiber?.task ? fiber.task(locateTask) : locateTask)
+  }
 }
