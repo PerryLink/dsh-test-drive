@@ -241,60 +241,76 @@ export class DshDriver {
     const started = Date.now()
     const outer = options.signal
     const deadline = AbortSignal.timeout(options.timeoutMs)
-    const signal = outer === undefined ? deadline : AbortSignal.any([outer, deadline])
-    let handle
-    try {
-      const [program, ...prefix] = await this.locate()
-      if (program === undefined) throw new Error('dsh location resolved to an empty argv')
-      const spec: SubprocessSpawnSpec = {
-        argv: [program, ...prefix, ...args],
-        cwd: options.cwd,
-        stdio: {
-          stdin: 'ignore',
-          stdout: { maxBytes: COLLECT_MAX_BYTES, spill: { maxBytes: SPILL_MAX_BYTES } },
-          stderr: { maxBytes: COLLECT_MAX_BYTES, spill: { maxBytes: SPILL_MAX_BYTES } },
-        },
-        graceMs: STAGE_GRACE_MS,
-        signal,
-        env: this.buildEnv(options.home, options.storeDir),
-      }
-      handle = this.deps.ctx.subprocess.spawn(spec)
-    } catch (error) {
-      // Locate or spawn failure: no process facts exist, so record it as a failure.
-      return {
-        exitCode: null,
-        stdout: '',
-        stderr: `spawn failed: ${String(error)}`,
-        truncated: false,
-        durationMs: Date.now() - started,
-        timedOut: false,
+    const scoped = outer === undefined ? undefined : new AbortController()
+    const onOuterAbort = scoped !== undefined && outer !== undefined ? () => scoped.abort(outer.reason) : undefined
+    const onDeadlineAbort = scoped !== undefined ? () => scoped.abort(deadline.reason) : undefined
+    if (scoped !== undefined && outer !== undefined && onOuterAbort !== undefined && onDeadlineAbort !== undefined) {
+      if (outer.aborted) scoped.abort(outer.reason)
+      else if (deadline.aborted) scoped.abort(deadline.reason)
+      else {
+        outer.addEventListener('abort', onOuterAbort, { once: true })
+        deadline.addEventListener('abort', onDeadlineAbort, { once: true })
       }
     }
-    let outcome
+    const signal = scoped !== undefined ? scoped.signal : deadline
     try {
-      outcome = await handle.done
-    } catch (error) {
-      return {
-        exitCode: null,
-        stdout: '',
-        stderr: `spawn failed: ${String(error)}`,
-        truncated: false,
-        durationMs: Date.now() - started,
-        timedOut: false,
+      let handle
+      try {
+        const [program, ...prefix] = await this.locate()
+        if (program === undefined) throw new Error('dsh location resolved to an empty argv')
+        const spec: SubprocessSpawnSpec = {
+          argv: [program, ...prefix, ...args],
+          cwd: options.cwd,
+          stdio: {
+            stdin: 'ignore',
+            stdout: { maxBytes: COLLECT_MAX_BYTES, spill: { maxBytes: SPILL_MAX_BYTES } },
+            stderr: { maxBytes: COLLECT_MAX_BYTES, spill: { maxBytes: SPILL_MAX_BYTES } },
+          },
+          graceMs: STAGE_GRACE_MS,
+          signal,
+          env: this.buildEnv(options.home, options.storeDir),
+        }
+        handle = this.deps.ctx.subprocess.spawn(spec)
+      } catch (error) {
+        // Locate or spawn failure: no process facts exist, so record it as a failure.
+        return {
+          exitCode: null,
+          stdout: '',
+          stderr: `spawn failed: ${String(error)}`,
+          truncated: false,
+          durationMs: Date.now() - started,
+          timedOut: false,
+        }
       }
-    }
-    const stdoutRead = handle.collected.stdout?.readFrom(0)
-    const stderrRead = handle.collected.stderr?.readFrom(0)
-    const stdout = stdoutRead?.text ?? ''
-    const stderr = stderrRead?.text ?? ''
-    const truncated = (stdoutRead?.lossy ?? false) || (stderrRead?.lossy ?? false)
-    return {
-      exitCode: outcome.exitCode,
-      stdout,
-      stderr,
-      truncated,
-      durationMs: Date.now() - started,
-      timedOut: deadline.aborted && (outer === undefined || !outer.aborted),
+      let outcome
+      try {
+        outcome = await handle.done
+      } catch (error) {
+        return {
+          exitCode: null,
+          stdout: '',
+          stderr: `spawn failed: ${String(error)}`,
+          truncated: false,
+          durationMs: Date.now() - started,
+          timedOut: false,
+        }
+      }
+      const stdoutRead = handle.collected.stdout?.readFrom(0)
+      const stderrRead = handle.collected.stderr?.readFrom(0)
+      const stdout = stdoutRead?.text ?? ''
+      const stderr = stderrRead?.text ?? ''
+      const truncated = (stdoutRead?.lossy ?? false) || (stderrRead?.lossy ?? false)
+      return {
+        exitCode: outcome.exitCode,
+        stdout,
+        stderr,
+        truncated,
+        durationMs: Date.now() - started,
+        timedOut: deadline.aborted && (outer === undefined || !outer.aborted),
+      }
+    } finally {
+      if (outer !== undefined && onOuterAbort !== undefined) outer.removeEventListener('abort', onOuterAbort)
+      if (onDeadlineAbort !== undefined) deadline.removeEventListener('abort', onDeadlineAbort)
     }
   }
 

@@ -13,7 +13,7 @@
 
 ### 装完后第一句试试
 
-> 使用 dsh-test-drive 对当前工作区执行一次快速检查并输出结构化摘要。
+> 用 `test_drive` 在一次性隔离 `DSH_HOME` 里试驾 `dsh-click`，并汇报六段流水线（`install` / `config` / `smoke` / `capability` / `uninstall` / `cleanup`）结果。
 
 ## 简介
 
@@ -87,7 +87,7 @@ test_drive({ target: "dsh-click" })
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已对齐 `0.4.1-alpha.1` 与 PTC 默认模式）· Node `^24.22.3 || >=26.13.1` · 最近核验 `dsh-v0.4.1-alpha.1`（2026-12-29）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

@@ -252,7 +252,7 @@ export function allTools(services: ToolServices) {
   const testDrive = defineTool({
     name: 'test_drive',
     description:
-      'Install-and-smoke test one DeepSeek Harness plugin target (a git repo spec, an npm package name, a local path, or a tarball) in a throwaway, state-isolated DSH_HOME (not a security sandbox: the child inherits the real HOME, PATH and network): `dsh plugin add` → `--dump-config` patch check → headless boot smoke (FAILED-marker scan) → `dsh plugin remove` → quarantined cleanup. The host profile and real ~/.dsh are never touched. Returns a structured result (install/smoke pass/fail, durations, failure summaries) consumable by scoring pipelines. Use background: true for a long target.',
+      'Install-and-smoke test one DeepSeek Harness plugin target (a git repo spec, an npm package name, a local path, or a tarball) in a throwaway, state-isolated DSH_HOME (not a security sandbox: the…',
     parameters: {
       target: {
         type: 'string',
@@ -267,7 +267,7 @@ export function allTools(services: ToolServices) {
         type: 'object',
         additionalProperties: false,
         description:
-          'Capability assertion: after the boot smoke, drive one headless task that calls the named tool (or runs the /command), then verify the durable session log records the invocation and that the observed output contains `expect`. Requires DEEPSEEK_API_KEY (host env or forwardEnv); without it the stage is skipped, never failed.',
+          'Capability assertion: after the boot smoke, drive one headless task that calls the named tool (or runs the /command), then verify the durable session log records the invocation and that the…',
         properties: {
           kind: { type: 'string', enum: ['tool', 'command'], description: 'What to assert: a registered model tool, or a /name command.' },
           name: { type: 'string', description: 'The tool or command name (without the leading /).' },
@@ -367,6 +367,7 @@ export function allTools(services: ToolServices) {
       schema: { oneOf: [driveResultSchema, matrixReportSchema] },
       render: (_args, value) => renderReport(value as unknown as DriveResult | MatrixRecord),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const domain = await services.domain()
       if (args.id === undefined || args.id === '') {

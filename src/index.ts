@@ -64,10 +64,10 @@ export { driveDomainSpec, DOMAIN_NAME, DOMAIN_VERSION } from './domain.ts'
  * @param config - raw loader config; defaults applied through {@link resolveConfig}.
  */
 export function apply(ctx: Context, config: Config): void {
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const log = (line: string): void => { ctx.logger('test-drive').info(line) }
-
-  const fiber = (ctx as { fiber?: { signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> } }).fiber
 
   const temp = new TempWorkspaceRegistry(log)
   ctx.effect(() => async () => {
@@ -115,9 +115,9 @@ export function apply(ctx: Context, config: Config): void {
 
   // Warm the dsh location once at load: a missing CLI then fails the first
   // drive immediately instead of mid-pipeline.
-  if (!fiber?.signal?.aborted) {
+  if (!fiber?.isDisposed && !fiber?.signal?.aborted) {
     const locateTask = driver.locate().catch((error: unknown) => {
-      if (!fiber?.signal?.aborted) log(`dsh CLI unavailable: ${String(error)}`)
+      if (!fiber?.isDisposed && !fiber?.signal?.aborted) log(`dsh CLI unavailable: ${String(error)}`)
     })
     void (fiber?.task ? fiber.task(locateTask) : locateTask)
   }
