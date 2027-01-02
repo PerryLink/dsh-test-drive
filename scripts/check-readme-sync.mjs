@@ -1,4 +1,4 @@
-// Five-language README sync gate (the Chinese README.md is the source of truth).
+// Eleven-language README sync gate (the Chinese README.md is the source of truth).
 // Every checked README must carry the same number of `## ` sections as the
 // Chinese source, state the install command, and contain every
 // configuration-table key. Section headings may be translated; key names are
@@ -8,7 +8,19 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
+const FILES = [
+  'README.md',
+  'README-zh-TW.md',
+  'README-en.md',
+  'README-ja.md',
+  'README-ko.md',
+  'README-hi.md',
+  'README-es.md',
+  'README-pt.md',
+  'README-fr.md',
+  'README-de.md',
+  'README-ru.md',
+]
 const INSTALL_COMMAND = 'dsh plugin --profile web add dsh-test-drive'
 const HEADER_CELLS = new Set(['Key', 'Flag', 'Option', 'Name', 'Setting', 'Field', '键', '配置键', '配置项', '参数', '选项', '字段', 'Clave', 'Chave', 'कुंजी'])
 
